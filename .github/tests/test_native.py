@@ -641,7 +641,7 @@ class NativeConfigurationTests(unittest.TestCase):
         self.assertEqual(re.findall(r"ref: (.+)", WORKFLOW), ["${{ github.sha }}"] * 3)
         self.assertEqual(WORKFLOW.count("SELECTED_SHA: ${{ github.sha }}"), 2)
         self.assertEqual(WORKFLOW.count("GH_TOKEN: ${{ github.token }}"), 2)
-        self.assertIn("needs: [version, build-windows]", WORKFLOW)
+        self.assertIn("needs: [version, build-windows, sign-windows, verify-signed-windows]", WORKFLOW)
         self.assertIn("needs: version", WORKFLOW)
         self.assertNotIn("softprops/", WORKFLOW)
         self.assertNotRegex(WORKFLOW, r"(?m)^\s+if:")
@@ -660,7 +660,7 @@ class NativeConfigurationTests(unittest.TestCase):
         self.assertTrue(WORKFLOW.rstrip().endswith(
             'python3 .github/scripts/release.py publish --sha "$SELECTED_SHA" "$ZIP_PATH" "$DMG_PATH"'
         ))
-        self.assertIn("name: windows-binaries", WORKFLOW)
+        self.assertIn("name: download signed windows binary", WORKFLOW)
         self.assertIn("if-no-files-found: error", WORKFLOW)
 
     def test_windows_exact_output_matches_release_x64_project(self):
